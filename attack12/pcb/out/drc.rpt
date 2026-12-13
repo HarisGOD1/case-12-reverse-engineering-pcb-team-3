@@ -1,0 +1,98 @@
+** Drc report for attack12.kicad_pcb **
+** Created on 2026-12-13T16:54:17 **
+** Report includes: Errors **
+
+** Found 0 DRC violations **
+
+** Found 20 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.4750 mm, 16.0000 mm): Pad 2 [GND] of C2 on F.Cu
+    @(33.7750 mm, 13.0000 mm): Pad 2 [GND] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.4750 mm, 16.0000 mm): Pad 2 [GND] of C2 on F.Cu
+    @(20.7330 mm, 24.4867 mm): PTH pad 22 [GND] of U1
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(39.0000 mm, 14.0875 mm): Pad 2 [GND] of R3 on F.Cu
+    @(34.4750 mm, 16.0000 mm): Pad 2 [GND] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(39.0000 mm, 14.0875 mm): Pad 2 [GND] of R3 on F.Cu
+    @(44.1375 mm, 13.9500 mm): Pad 4 [GND] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(42.0625 mm, 8.9500 mm): Pad 2 [GND] of Q1 on F.Cu
+    @(44.1375 mm, 13.0000 mm): Pad 5 [GND] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(44.1375 mm, 13.9500 mm): Pad 4 [GND] of U3 on F.Cu
+    @(44.1375 mm, 13.0000 mm): Pad 5 [GND] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(48.5240 mm, 10.4353 mm): PTH pad 22 [GND] of U2
+    @(44.1375 mm, 13.0000 mm): Pad 5 [GND] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 27.0267 mm): PTH pad 23 [DRV_5V] of U1
+    @(31.5250 mm, 16.0000 mm): Pad 1 [DRV_5V] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(32.2250 mm, 13.0000 mm): Pad 1 [DRV_5V] of C1 on F.Cu
+    @(31.5250 mm, 16.0000 mm): Pad 1 [DRV_5V] of C2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(41.8625 mm, 12.0500 mm): Pad 1 [DRV_5V] of U3 on F.Cu
+    @(32.2250 mm, 13.0000 mm): Pad 1 [DRV_5V] of C1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.4625 mm, 8.0000 mm): Pad 2 [GATE] of R1 on F.Cu
+    @(37.4625 mm, 11.0000 mm): Pad 2 [GATE] of R2 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(37.4625 mm, 11.0000 mm): Pad 2 [GATE] of R2 on F.Cu
+    @(39.0000 mm, 15.9125 mm): Pad 1 [GATE] of R3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(42.0625 mm, 7.0500 mm): Pad 1 [GATE] of Q1 on F.Cu
+    @(37.4625 mm, 8.0000 mm): Pad 2 [GATE] of R1 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 11.7867 mm): PTH pad 17 [DRV_IN] of U1
+    @(44.1375 mm, 12.0500 mm): Pad 6 [DRV_IN] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.5375 mm, 8.0000 mm): Pad 1 [DRV_ON] of R1 on F.Cu
+    @(41.8625 mm, 13.0000 mm): Pad 2 [DRV_ON] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(34.5375 mm, 11.0000 mm): Pad 1 [DRV_OFF] of R2 on F.Cu
+    @(41.8625 mm, 13.9500 mm): Pad 3 [DRV_OFF] of U3 on F.Cu
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 19.4067 mm): PTH pad 20 [ENC_A] of U1
+    @(48.5240 mm, 15.5153 mm): PTH pad 20 [ENC_A] of U2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 14.3267 mm): PTH pad 18 [ENC_B] of U1
+    @(48.5240 mm, 20.5953 mm): PTH pad 18 [ENC_B] of U2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 16.8667 mm): PTH pad 19 [ENC_SW] of U1
+    @(48.5240 mm, 18.0553 mm): PTH pad 19 [ENC_SW] of U2
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(20.7330 mm, 9.2467 mm): PTH pad 16 [TGT_UART] of U1
+    @(63.7640 mm, 7.8953 mm): PTH pad 1 [TGT_UART] of U2
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **
