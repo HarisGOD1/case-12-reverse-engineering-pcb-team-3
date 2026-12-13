@@ -13,6 +13,7 @@ carry the pin numbers of the real packages.
 from __future__ import annotations
 
 import argparse
+import json
 import re
 import uuid
 from pathlib import Path
@@ -387,6 +388,85 @@ def build() -> str:
     return "\n".join(chunks) + "\n"
 
 
+def project() -> str:
+    """The project file KiCad needs before it will open the board.
+
+    Only the rules this board cares about are set: a 0.2 mm clearance and the
+    track widths the routing uses. Everything else KiCad fills with defaults.
+    """
+    doc = {
+        "board": {
+            "3dviewports": [],
+            "design_settings": {
+                "defaults": {},
+                "diff_pair_dimensions": [],
+                "drc_exclusions": [],
+                "meta": {"version": 2},
+                "rule_severities": {},
+                "rules": {
+                    "max_error": 0.005,
+                    "min_clearance": 0.2,
+                    "min_copper_edge_clearance": 0.3,
+                    "min_hole_clearance": 0.2,
+                    "min_hole_to_hole": 0.25,
+                    "min_through_hole_diameter": 0.3,
+                    "min_track_width": 0.2,
+                    "min_via_annular_width": 0.1,
+                    "min_via_diameter": 0.5,
+                },
+                "teardrop_options": [
+                    {"td_onpadsmd": True, "td_ontrackend": True,
+                     "td_onroundshapesonly": False, "td_override": False,
+                     "td_priority": 0}
+                ],
+                "teardrop_parameters": [
+                    {"td_allow_use_two_tracks": True, "td_curve_segcount": 0,
+                     "td_height_ratio": 1.0, "td_length_ratio": 1.0,
+                     "td_maxheight": 2.0, "td_maxlen": 2.0,
+                     "td_on_pad_in_zone": False}
+                ],
+                "track_widths": [0.0, 0.4, 0.6, 1.5],
+                "tuning_pattern_settings": {},
+                "via_dimensions": [{"diameter": 0.0, "drill": 0.0},
+                                   {"diameter": 0.8, "drill": 0.4}],
+                "zones_allow_external_fillets": False,
+            },
+            "layer_presets": [],
+            "viewports": [],
+        },
+        "boards": [],
+        "cvpcb": {"equivalence_files": []},
+        "libraries": {"pinned_footprint_libs": [], "pinned_symbol_libs": []},
+        "meta": {"filename": "attack12.kicad_pro", "version": 3},
+        "net_settings": {
+            "classes": [{
+                "bus_width": 12, "clearance": 0.2, "diff_pair_gap": 0.25,
+                "diff_pair_via_gap": 0.25, "diff_pair_width": 0.2,
+                "line_style": 0, "microvia_diameter": 0.3,
+                "microvia_drill": 0.1, "name": "Default",
+                "pcb_color": "rgba(0, 0, 0, 0.000)",
+                "priority": 2147483647,
+                "schematic_color": "rgba(0, 0, 0, 0.000)",
+                "track_width": 0.4, "via_diameter": 0.8, "via_drill": 0.4,
+                "wire_width": 6,
+            }],
+            "meta": {"version": 4},
+            "net_colors": None,
+            "netclass_assignments": None,
+            "netclass_patterns": [],
+        },
+        "pcbnew": {
+            "last_paths": {"gencad": "", "idf": "", "netlist": "",
+                           "specctra_dsn": "", "step": "", "vrml": ""},
+            "page_layout_descr_file": "",
+        },
+        "schematic": {"legacy_lib_dir": "", "legacy_lib_list": []},
+        "sheets": [],
+        "text_variables": {},
+    }
+    return json.dumps(doc, indent=2) + "\n"
+
+
 def print_pads() -> int:
     for part in COMPONENTS:
         offsets = pad_offsets(footprint_of(part))
@@ -406,7 +486,10 @@ def main() -> int:
         return print_pads()
     out = Path(args.output)
     out.write_text(build())
+    pro = out.with_suffix(".kicad_pro")
+    pro.write_text(project())
     print(f"wrote {out} ({out.stat().st_size} bytes, {len(COMPONENTS)} parts, {len(NETS)} nets)")
+    print(f"wrote {pro} ({pro.stat().st_size} bytes)")
     return 0
 
 
